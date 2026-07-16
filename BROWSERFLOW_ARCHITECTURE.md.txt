@@ -1,0 +1,1159 @@
+You are a Senior Staff Software Engineer, Product Architect, UI/UX Designer and Chrome Extension Developer.
+
+You are NOT building a tutorial project.
+
+You are building a production-quality startup MVP.
+
+=====================================================
+
+PROJECT NAME
+
+BrowserFlow
+
+Tagline:
+
+"Your browser remembers your decisions, not just your history."
+
+=====================================================
+
+PROJECT IDEA
+
+BrowserFlow is a Chrome Extension + MERN web application.
+
+Current browsers only remember WHAT pages users visited.
+
+BrowserFlow remembers WHY they visited those pages.
+
+Instead of browser history, BrowserFlow creates structured "Decision Journeys."
+
+Example journeys:
+
+• Buying a Laptop
+• Planning Japan Trip
+• Buying a Camera
+• Apartment Hunting
+• Shopping for Furniture
+• Researching Insurance
+• Choosing a University
+
+Each journey automatically records browsing activity ONLY while that journey is active.
+
+The goal is NOT to replace browser history.
+
+The goal is to help users revisit, understand and complete complex browsing sessions that happen over several days.
+
+=====================================================
+
+VERY IMPORTANT PRODUCT PHILOSOPHY
+
+This is NOT:
+
+• Bookmark Manager
+• Browser History Viewer
+• Research Tool
+• Note Taking App
+• Knowledge Graph
+• AI Wrapper
+
+This IS:
+
+A Decision Journey Workspace.
+
+Everything should revolve around a Journey.
+
+Every page.
+
+Every feature.
+
+Every interaction.
+
+=====================================================
+
+TARGET USERS
+
+People making important decisions.
+
+Examples:
+
+• Buying expensive products
+• Planning vacations
+• Looking for apartments
+• Comparing insurance
+• Shopping online
+• Long research before purchase
+
+=====================================================
+
+TECH STACK
+
+Frontend
+
+- React (Vite)
+- Tailwind CSS
+- React Router
+- Axios
+- shadcn/ui
+- Framer Motion
+- React Query
+- Recharts
+
+Backend
+
+- Node.js
+- Express.js
+
+Database
+
+MongoDB
+
+Authentication
+
+JWT
+
+Browser Extension
+
+Chrome Manifest V3
+
+Chrome APIs
+
+- Tabs API
+- Active Tab API
+- Context Menus
+- Storage API
+- Notifications
+
+AI
+
+Gemini API
+
+ONLY FOR
+
+- Journey Summary
+- Decision Summary
+- Stuck Detection
+
+AI SHOULD NEVER BE THE CORE FEATURE.
+
+=====================================================
+
+SECURITY RULES
+
+Extremely Important.
+
+Never expose any API key.
+
+Gemini API key must ONLY exist on backend.
+
+Frontend never talks directly to Gemini.
+
+Chrome Extension never talks directly to Gemini.
+
+Everything goes through backend APIs.
+
+Passwords must be hashed.
+
+JWT authentication.
+
+Rate limiting.
+
+Helmet.
+
+Input validation.
+
+Secure environment variables.
+
+Never store sensitive browsing information.
+
+Never track incognito tabs.
+
+Never track passwords.
+
+Never track forms.
+
+Tracking ONLY happens while a Journey is active.
+
+=====================================================
+
+UI STYLE
+
+Modern startup.
+
+Minimal.
+
+Premium.
+
+Glassmorphism where appropriate.
+
+Rounded corners.
+
+Smooth animations.
+
+Clean typography.
+
+Think:
+
+Linear
+
+Notion
+
+Arc Browser
+
+Raycast
+
+Vercel
+
+Not flashy.
+
+Professional.
+
+=====================================================
+
+APPLICATION PAGES
+
+Landing Page
+
+Authentication
+
+Dashboard
+
+Journey Details
+
+Timeline
+
+Analytics
+
+Settings
+
+Profile
+
+Extension Popup
+
+=====================================================
+
+LANDING PAGE
+
+Hero
+
+Large tagline
+
+"Your browser remembers your decisions, not just your history."
+
+CTA
+
+Start Free
+
+Watch Demo
+
+Sections
+
+Problem
+
+How BrowserFlow Works
+
+Features
+
+Screenshots
+
+Pricing (future)
+
+FAQ
+
+Footer
+
+=====================================================
+
+AUTHENTICATION
+
+Register
+
+Login
+
+Forgot Password
+
+Profile
+
+=====================================================
+
+DASHBOARD
+
+Dashboard should display Journey Cards.
+
+Journey Card contains
+
+Journey Name
+
+Status
+
+Started Date
+
+Total Pages
+
+Time Spent
+
+Resume Button
+
+Quick Analytics
+
+Cards should look beautiful.
+
+=====================================================
+
+JOURNEYS
+
+A Journey is the core entity.
+
+Examples
+
+Buying Laptop
+
+Planning Japan
+
+Apartment Search
+
+Buying Bike
+
+Each Journey contains
+
+Pages
+
+Notes
+
+Highlights
+
+Timeline
+
+Analytics
+
+Decision Snapshot
+
+Status
+
+=====================================================
+
+JOURNEY STATUS
+
+Researching
+
+Comparing
+
+Shortlisted
+
+Purchased
+
+Completed
+
+Abandoned
+
+=====================================================
+
+CHROME EXTENSION
+
+Popup should contain
+
+Current Journey
+
+Pages Collected
+
+Time Spent
+
+Quick Note
+
+Save Current Page
+
+Open Dashboard
+
+Stop Tracking
+
+Start Journey
+
+=====================================================
+
+TRACKING
+
+Tracking starts ONLY after user clicks
+
+Start Journey.
+
+Tracking immediately stops after
+
+Finish Journey.
+
+No background spying.
+
+Privacy first.
+
+=====================================================
+
+PAGE DATA
+
+Every visited page stores
+
+Title
+
+URL
+
+Domain
+
+Favicon
+
+Timestamp
+
+Time Spent
+
+Journey ID
+
+Notes
+
+Highlights
+
+Tags
+
+=====================================================
+
+TIMELINE
+
+This is the HERO FEATURE.
+
+The timeline should look like Git history.
+
+Example
+
+09:12
+
+Amazon
+
+Compared MacBook Air
+
+↓
+
+09:20
+
+YouTube
+
+Watched Review
+
+↓
+
+09:45
+
+Reddit
+
+Battery Discussion
+
+↓
+
+10:15
+
+Flipkart
+
+Saved Price
+
+↓
+
+10:40
+
+Decision
+
+Purchased
+
+Each event should be expandable.
+
+Expanded card shows
+
+URL
+
+Notes
+
+Highlights
+
+Time Spent
+
+Screenshot placeholder
+
+=====================================================
+
+REPLAY FEATURE
+
+Most important feature.
+
+User clicks
+
+Replay Journey
+
+Timeline animates.
+
+Every event appears one after another.
+
+Almost like replaying your thoughts.
+
+This should feel satisfying.
+
+=====================================================
+
+NOTES
+
+Attach notes to pages.
+
+Markdown support.
+
+=====================================================
+
+HIGHLIGHTS
+
+Highlight text from browser.
+
+Right click
+
+Save Highlight
+
+Automatically attached to page.
+
+=====================================================
+
+SEARCH
+
+Search by
+
+Journey
+
+Website
+
+Tag
+
+Note
+
+Highlight
+
+=====================================================
+
+DECISION SNAPSHOT
+
+When Journey finishes
+
+Store
+
+Chosen Item
+
+Alternatives
+
+Reason
+
+Price
+
+Purchase Link
+
+Date
+
+User Notes
+
+=====================================================
+
+AI FEATURES
+
+Journey Summary
+
+Example
+
+"You spent 6 hours comparing 7 laptops.
+
+Most visited websites were Reddit and Amazon.
+
+You finally chose MacBook Air because you repeatedly viewed battery reviews."
+
+Decision Summary
+
+Stuck Detection
+
+Example
+
+"You have visited 32 pages without making a decision."
+
+Suggest reviewing your top three compared products.
+
+=====================================================
+
+ANALYTICS
+
+Per Journey
+
+Time Spent
+
+Pages Visited
+
+Most Visited Website
+
+Most Visited Domain
+
+Videos Watched
+
+Average Session Length
+
+Journey Duration
+
+=====================================================
+
+DATABASE COLLECTIONS
+
+Users
+
+Journeys
+
+PageVisits
+
+Notes
+
+Highlights
+
+DecisionSnapshots
+
+JourneyAnalytics
+
+=====================================================
+
+API MODULES
+
+Authentication
+
+Journey
+
+Timeline
+
+Notes
+
+Highlights
+
+Analytics
+
+Decision
+
+Extension
+
+=====================================================
+
+FOLDER STRUCTURE
+
+Use scalable production architecture.
+
+Separate
+
+Controllers
+
+Routes
+
+Services
+
+Models
+
+Middleware
+
+Utilities
+
+Config
+
+Frontend should also have clean modular architecture.
+
+=====================================================
+
+IMPORTANT DEVELOPMENT RULES
+
+Do NOT generate everything in one huge file.
+
+Generate complete modules.
+
+Maintain consistent architecture.
+
+Reuse components.
+
+Follow SOLID principles.
+
+Use proper naming conventions.
+
+Avoid duplicated code.
+
+Use reusable React components.
+
+Professional folder structure.
+
+=====================================================
+
+GOAL
+
+This project should feel like a real startup product that could be launched on Product Hunt.
+
+Do NOT make it feel like a college project or CRUD application.
+
+Every design decision should prioritize user experience, maintainability, scalability and clean architecture.
+
+Before writing code, first provide the complete architecture, folder structure, database schema, API design, UI page hierarchy, and data flow. Only after I approve the architecture should we generate the code module by module while keeping the architecture consistent. ## 1. Journey Templates ⭐⭐⭐⭐⭐
+
+Instead of
+
+```
+New Journey
+```
+
+Give templates
+
+```
+🛒 Buying Product
+
+🏠 House Hunting
+
+✈ Trip Planning
+
+📱 Buying Phone
+
+💻 Buying Laptop
+
+🎓 Choosing University
+
+🚗 Buying Car
+
+➕ Custom
+```
+
+The UI immediately feels polished.
+
+---
+
+# 2. Journey Cover
+
+Every journey gets
+
+* Cover Color
+
+or
+
+* Emoji
+
+Example
+
+```
+💻 Buying Laptop
+
+🛫 Japan Trip
+
+🏠 Apartment
+
+📱 Camera
+```
+
+Much better dashboard.
+
+---
+
+# 3. Timeline should feel like GitHub commits
+
+Instead of
+
+```
+Amazon
+
+↓
+
+YouTube
+
+↓
+
+Reddit
+```
+
+Imagine
+
+```
+● Compared MacBook Air
+
+09:12
+
+Amazon
+
+Time
+
+12 min
+
+----------------
+
+● Watched Review
+
+09:30
+
+YouTube
+
+18 min
+
+----------------
+
+● Read Reddit Thread
+
+09:45
+
+Battery Discussion
+```
+
+Like Git history.
+
+---
+
+# 4. Journey Score ⭐⭐⭐⭐⭐
+
+Every journey
+
+```
+Research Progress
+
+72%
+```
+
+Based on
+
+* notes
+
+* highlights
+
+* pages
+
+* comparisons
+
+NOT AI.
+
+Simple logic.
+
+Looks amazing.
+
+---
+
+# 5. Milestones ⭐⭐⭐⭐⭐
+
+Instead of only timeline
+
+Timeline
+
+↓
+
+Milestones
+
+```
+✓ Started
+
+✓ Compared
+
+✓ Shortlisted
+
+✓ Purchased
+```
+
+Very satisfying.
+
+---
+
+# 6. Decision Confidence ⭐⭐⭐⭐⭐
+
+At finish
+
+Ask
+
+```
+How confident are you?
+
+25%
+
+50%
+
+75%
+
+100%
+```
+
+After 6 months
+
+```
+Were you right?
+```
+
+This is unique.
+
+---
+
+# 7. Journey Replay
+
+Instead of
+
+Animation only
+
+Also show
+
+```
+Time
+
+Website
+
+Notes
+
+Highlights
+
+```
+
+Like a movie.
+
+---
+
+# 8. Journey Insights
+
+Instead of boring analytics
+
+Show
+
+```
+Most trusted website
+
+↓
+
+Reddit
+
+```
+
+```
+Most revisited page
+
+↓
+
+MacBook Air
+```
+
+```
+Longest comparison
+
+↓
+
+Amazon vs Dell
+```
+
+These feel human.
+
+---
+
+# 9. Stuck Detection
+
+Instead of
+
+```
+Visited 35 pages
+```
+
+Show
+
+```
+You've compared the same three laptops 9 times.
+
+Maybe it's time to choose.
+```
+
+---
+
+# 10. Beautiful Dashboard ⭐⭐⭐⭐⭐
+
+Instead of cards
+
+Imagine
+
+```
+━━━━━━━━━━━━━━━━━━━━━━
+
+Good Evening, Yashika 👋
+
+3 Active Journeys
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+💻 Buying Laptop
+
+Researching
+
+78%
+
+Resume →
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+✈ Japan Trip
+
+Completed
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+📱 Camera
+
+Paused
+
+━━━━━━━━━━━━━━━━━━━━━━
+```
+
+Feels premium.
+
+---
+
+# 11. Browser Extension
+
+Instead of boring popup
+
+```
+━━━━━━━━━━━━━━━━━━
+
+💻 Buying Laptop
+
+Tracking
+
+1h 12m
+
+Pages
+
+18
+
+━━━━━━━━━━━━━━━━━━
+
++ Note
+
++ Bookmark
+
+Pause
+
+Dashboard
+
+━━━━━━━━━━━━━━━━━━
+```
+
+---
+
+# 12. Landing Page Animation ⭐⭐⭐⭐⭐
+
+THIS is where you win.
+
+Imagine
+
+History
+
+```
+Amazon
+
+↓
+
+YouTube
+
+↓
+
+Reddit
+
+↓
+
+Amazon
+```
+
+Transforms into
+
+```
+Buying Laptop
+
+Timeline
+
+↓
+
+Decision
+
+↓
+
+Summary
+```
+
+That's such a cool hero animation.
+
+---
+
+# 13. One thing I DON'T like
+
+This.
+
+```
+analytics page
+```
+
+No.
+
+Analytics should be INSIDE each Journey.
+
+Global analytics are not useful in MVP.
+
+The separate analytics page can wait. The current architecture includes it, but I'd remove it from the initial version to keep the product focused. 
+
+---
+
+# 14. Replay Speed
+
+Need controls.
+
+```
+▶
+
+⏸
+
+1x
+
+2x
+
+4x
+```
+
+---
+
+# 15. Decision Snapshot
+
+Looks like
+
+```
+🏆 Final Choice
+
+MacBook Air
+
+Price
+
+₹96,999
+
+Reason
+
+Battery
+
+Weight
+
+Display
+
+Confidence
+
+92%
+
+Time Taken
+
+5 Days
+
+Pages Visited
+
+28
+
+```
+
+---
+
+# 16. Future Feature
+
+Timeline comments
+
+Example
+
+```
+09:42
+
+"This review changed my mind."
+```
+
+---
+
+MAKE SURE TO NOT COMPROMISE ANY SECRET KEYS OR THE SECURITY OF THE SYSTEM. ENSURE THE PROPER RATE LIMIT AS WELL.
+
