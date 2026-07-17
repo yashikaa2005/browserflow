@@ -11,5 +11,6 @@ router.post('/forgot-password', authLimiter, validate(schemas.forgotPassword), a
 
 router.get('/me', protect, authController.getMe);
 router.put('/me', protect, authController.updateMe);
+router.put('/change-password', protect, validate(schemas.changePassword), authController.changePassword);
 
 module.exports = router;

@@ -71,7 +71,7 @@ const seed = async () => {
       name: 'Buying a Laptop',
       emoji: '',
       coverColor: '#10b981', // green
-      template: 'buying_laptop',
+      template: 'buy_product',
       status: 'Completed',
       startedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000), // 5 days ago
       completedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 day ago
@@ -83,7 +83,7 @@ const seed = async () => {
       name: 'Planning Japan Trip',
       emoji: '',
       coverColor: '#ef4444', // red
-      template: 'trip_planning',
+      template: 'trip_plan',
       status: 'Researching',
       startedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), // 2 days ago
     });
@@ -94,7 +94,7 @@ const seed = async () => {
       name: 'Apartment Hunting in SF',
       emoji: '',
       coverColor: '#3b82f6', // blue
-      template: 'house_hunting',
+      template: 'housing_search',
       status: 'Paused',
       startedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000), // 10 days ago
       pausedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000), // 8 days ago

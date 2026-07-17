@@ -54,4 +54,14 @@ const forgotPassword = async (req, res) => {
   });
 };
 
-module.exports = { register, login, getMe, updateMe, forgotPassword };
+const changePassword = async (req, res, next) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    await authService.changePassword(req.user._id, currentPassword, newPassword);
+    return success(res, { message: 'Password updated successfully' });
+  } catch (err) {
+    next(err);
+  }
+};
+
+module.exports = { register, login, getMe, updateMe, forgotPassword, changePassword };

@@ -228,8 +228,22 @@ Helper functions used across the application.
 
 ---
 
-### `frontend/` (Pending Phase 2)
-*(Directory will be scaffolded shortly, housing the Vite + React single page application).*
+### `frontend/`
+Housing the Vite + React single page application. Key structures:
+- **`src/App.jsx`**: Master Router & Provider wrapper.
+- **`src/context/AuthContext.jsx`**: User Session Provider (bootstrap `/auth/me`).
+- **`src/pages/Landing.jsx`**: Animated transformation of raw history to decision timelines.
+- **`src/pages/Dashboard.jsx`**: Linear active/paused/completed lists.
+- **`src/pages/JourneyDetail.jsx`**: Master interactive research timeline (groups visits, replay engine, notes, milestones, AI analysis).
+- **`src/pages/Settings.jsx`**: Settings interface for profile and security changes.
+- **`src/components/CreateJourneyModal.jsx`**: Modal for creating new journeys with backend-valid templates.
+- **`src/components/RecordDecisionModal.jsx`**: Modal to document final decisions, price, and confidence.
 
-### `extension/` (Pending Phase 3)
-*(Directory will be scaffolded shortly, housing the Chrome Manifest V3 extension, service workers, and content scripts).*
+---
+
+### `extension/`
+Chrome Manifest V3 Extension for capturing decision data.
+- **`manifest.json`**: Extension configuration, permissions, backgrounds, action.
+- **`background/background.js`**: Tracks active tab URL, page visibility timer, and schedules sync queues to `/extension/sync`.
+- **`content/content.js`**: Basic content script interface.
+- **`popup/popup.html` & `popup/popup.js`**: Premium dark theme popup for logging in, pausing/resuming tracking, selecting journeys, and logging page notes.

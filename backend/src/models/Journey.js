@@ -11,13 +11,11 @@ const JOURNEY_STATUSES = [
 ];
 
 const JOURNEY_TEMPLATES = [
-  'buying_product',
-  'house_hunting',
-  'trip_planning',
-  'buying_phone',
-  'buying_laptop',
-  'choosing_university',
-  'buying_car',
+  'buy_product',
+  'housing_search',
+  'trip_plan',
+  'career_education',
+  'entertainment_plan',
   'custom',
 ];
 

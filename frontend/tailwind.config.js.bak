@@ -1,0 +1,21 @@
+// tailwind.config.js
+module.exports = {
+  darkMode: 'class', // always dark mode; apply 'dark' class on <html>
+  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        background: '#0a0a0a',
+        surface: '#14151b',
+        primary: '#c084fc',
+        secondary: '#7c3aed',
+        accent: '#f5f5f5',
+        border: '#2e303a',
+      },
+      boxShadow: {
+        glassy: '0 4px 30px rgba(0, 0, 0, 0.5)',
+      },
+    },
+  },
+  plugins: [],
+};

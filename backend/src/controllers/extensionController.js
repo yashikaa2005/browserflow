@@ -14,7 +14,8 @@ const sync = async (req, res, next) => {
     
     return success(res, { 
       message: `Successfully synced ${createdVisits.length} events`,
-      syncedCount: createdVisits.length 
+      syncedCount: createdVisits.length,
+      visits: createdVisits.map(v => ({ _id: v._id, url: v.url, visitedAt: v.visitedAt }))
     });
   } catch (err) {
     next(err);

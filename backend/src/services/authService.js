@@ -67,4 +67,23 @@ const updateProfile = async (userId, updates) => {
   return User.findByIdAndUpdate(userId, safeUpdates, { new: true, runValidators: true });
 };
 
-module.exports = { register, login, updateProfile };
+const changePassword = async (userId, currentPassword, newPassword) => {
+  const user = await User.findById(userId).select('+passwordHash');
+  if (!user) {
+    const err = new Error('User not found');
+    err.statusCode = 404;
+    throw err;
+  }
+
+  const isMatch = await bcrypt.compare(currentPassword, user.passwordHash);
+  if (!isMatch) {
+    const err = new Error('Incorrect current password');
+    err.statusCode = 400;
+    throw err;
+  }
+
+  user.passwordHash = await bcrypt.hash(newPassword, SALT_ROUNDS);
+  await user.save();
+};
+
+module.exports = { register, login, updateProfile, changePassword };

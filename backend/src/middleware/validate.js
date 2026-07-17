@@ -46,13 +46,11 @@ const createJourneySchema = Joi.object({
     .default('#6366f1'),
   template: Joi.string()
     .valid(
-      'buying_product',
-      'house_hunting',
-      'trip_planning',
-      'buying_phone',
-      'buying_laptop',
-      'choosing_university',
-      'buying_car',
+      'buy_product',
+      'housing_search',
+      'trip_plan',
+      'career_education',
+      'entertainment_plan',
       'custom'
     )
     .default('custom'),
@@ -63,13 +61,11 @@ const updateJourneySchema = Joi.object({
   emoji: Joi.string().max(10),
   coverColor: Joi.string().pattern(/^#[0-9A-Fa-f]{6}$/),
   template: Joi.string().valid(
-    'buying_product',
-    'house_hunting',
-    'trip_planning',
-    'buying_phone',
-    'buying_laptop',
-    'choosing_university',
-    'buying_car',
+    'buy_product',
+    'housing_search',
+    'trip_plan',
+    'career_education',
+    'entertainment_plan',
     'custom'
   ),
   decisionConfidence: Joi.number().valid(25, 50, 75, 100).allow(null),
@@ -131,7 +127,12 @@ const syncSchema = Joi.object({
       })
     )
     .min(1)
-    .required(),
+    .required()
+});
+
+const changePasswordSchema = Joi.object({
+  currentPassword: Joi.string().required(),
+  newPassword: Joi.string().min(6).max(100).required(),
 });
 
 module.exports = {
@@ -148,5 +149,6 @@ module.exports = {
     createHighlight: createHighlightSchema,
     createDecision: createDecisionSchema,
     sync: syncSchema,
+    changePassword: changePasswordSchema,
   },
 };

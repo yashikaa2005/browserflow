@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #18181b;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --success: #10b981;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      width: 320px;
+      box-sizing: border-box;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 8px 0;
+      letter-spacing: -0.025em;
+    }
+
+    p {
+      margin: 0 0 16px 0;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .flex-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background-color: #020202;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--text);
+      font-size: 13px;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    button {
+      width: 100%;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    button.secondary {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    button.secondary:hover {
+      background-color: #27272a50;
+    }
+
+    button.danger {
+      background-color: var(--danger);
+    }
+
+    button.danger:hover {
+      background-color: var(--danger-hover);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: #3b82f620;
+      color: var(--primary);
+      border: 1px solid #3b82f640;
+    }
+
+    .badge.active {
+      background-color: #10b98120;
+      color: var(--success);
+      border: 1px solid #10b98140;
+    }
+
+    .logo-container {
+      margin-bottom: 16px;
+    }
+
+    .logo-icon {
+      width: 24px;
+      height: 24px;
+      background-color: var(--primary);
+      border-radius: 6px;
+      font-weight: bold;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      margin-right: 8px;
+    }
+
+    .logo-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    #login-view, #select-view, #active-view {
+      display: none;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 12px;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    .success-msg {
+      color: var(--success);
+      font-size: 12px;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      cursor: pointer;
+      width: auto;
+      padding: 0;
+    }
+    
+    .logout-btn:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Header -->
+  <div class="flex-row logo-container">
+    <div style="display: flex; align-items: center;">
+      <div class="logo-icon">BF</div>
+      <span class="logo-title">BrowserFlow</span>
+    </div>
+    <button id="logout-button" class="logout-btn" style="display: none;">Log out</button>
+  </div>
+
+  <!-- Error / Success banners -->
+  <div id="global-error" class="error-msg"></div>
+
+  <!-- 1. LOGIN VIEW -->
+  <div id="login-view">
+    <h3>Sign In</h3>
+    <p>Access your Decision Journeys</p>
+    <form id="login-form">
+      <div class="form-group">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" required placeholder="name@example.com">
+      </div>
+      <div class="form-group">
+        <label for="login-pw">Password</label>
+        <input type="password" id="login-pw" required placeholder="••••••••">
+      </div>
+      <button type="submit" id="login-submit">Sign In</button>
+    </form>
+  </div>
+
+  <!-- 2. SELECT ACTIVE JOURNEY VIEW -->
+  <div id="select-view">
+    <h3>Start Researching</h3>
+    <p>Select a journey to start recording page visits.</p>
+    <div class="form-group">
+      <label for="journey-select">Choose Journey</label>
+      <select id="journey-select">
+        <option value="">-- No active journeys found --</option>
+      </select>
+    </div>
+    <button id="start-tracking-btn" disabled style="margin-bottom: 8px;">Start Tracking</button>
+    <button id="open-dashboard-btn1" class="secondary">Open Dashboard</button>
+  </div>
+
+  <!-- 3. ACTIVE TRACKING VIEW -->
+  <div id="active-view">
+    <div class="card" style="margin-bottom: 12px;">
+      <div class="flex-row" style="margin-bottom: 6px;">
+        <span class="badge active" id="tracking-badge">Active</span>
+        <span id="active-duration" style="font-size: 11px; color: var(--text-muted);">Recording...</span>
+      </div>
+      <h3 id="active-journey-name" style="font-size: 16px; margin: 4px 0;">Buying a Laptop</h3>
+      <p id="current-url-display" style="font-size: 11px; margin: 0; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">Loading tab URL...</p>
+    </div>
+
+    <!-- Quick note taking -->
+    <div class="card" style="margin-bottom: 12px;">
+      <label for="quick-note-content" style="margin-bottom: 8px;">Quick Note</label>
+      <textarea id="quick-note-content" rows="2" placeholder="Add details about this page..." style="resize: none; margin-bottom: 8px;"></textarea>
+      <div id="note-error" class="error-msg"></div>
+      <div id="note-success" class="success-msg">Note added!</div>
+      <button id="submit-note-btn">Save Note</button>
+    </div>
+
+    <button id="stop-tracking-btn" class="danger" style="margin-bottom: 8px;">Stop Tracking</button>
+    <button id="open-dashboard-btn2" class="secondary">Open Dashboard</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
